@@ -1,0 +1,77 @@
+{
+	"name": "Tell Slack When a Post Fails",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Hear about it when something needs you\nA message in Slack when a post didn't go out on an account, with the reason, or when an account has to be connected again.\n\n1. In **Something Went Wrong**, choose the key of the workspace's owner, set to Everything.\n2. In **Tell the Team**, choose your Slack account and a channel.\n3. Publish the workflow.",
+				"height": 220,
+				"width": 520
+			},
+			"id": "83570a21-e33e-48dc-8799-454ce79c44ea",
+			"name": "How to use it",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [
+				-20,
+				-260
+			]
+		},
+		{
+			"parameters": {
+				"events": [
+					"post.failed",
+					"account.needs_reconnect"
+				],
+				"accounts": []
+			},
+			"id": "92cd6301-03d6-499a-8ee9-199b8137c840",
+			"name": "Something Went Wrong",
+			"type": "n8n-nodes-uplora.uploraTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			],
+			"webhookId": "03212654-ae7c-4ecf-83ec-60a2e0e7ad6d"
+		},
+		{
+			"parameters": {
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"mode": "list",
+					"value": ""
+				},
+				"text": "={{ $json.type === 'post.failed'\n\t? `A post didn't go out on ${$json.data.account.handle} (${$json.data.account.platform}). ${$json.data.error ?? ''}\\nhttps://uplora.io/app/posts/${$json.data.post_id}`\n\t: `${$json.data.account.handle} (${$json.data.account.platform}) has to be connected again: https://uplora.io/app/accounts` }}",
+				"otherOptions": {
+					"includeLinkToWorkflow": false
+				}
+			},
+			"id": "6fc86451-a3ba-4c3e-8e0c-e3f7115172da",
+			"name": "Tell the Team",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.3,
+			"position": [
+				220,
+				0
+			],
+			"webhookId": "e646f166-ed7b-49a4-8074-3163df9b3509"
+		}
+	],
+	"connections": {
+		"Something Went Wrong": {
+			"main": [
+				[
+					{
+						"node": "Tell the Team",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

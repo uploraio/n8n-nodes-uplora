@@ -1,0 +1,11 @@
+{
+	"node": "n8n-nodes-uplora.uploraTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Communication"],
+	"alias": ["Social Media", "Webhook", "Post Published", "Instagram", "TikTok", "YouTube", "Facebook", "LinkedIn", "X", "Twitter", "Threads"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://developers.uplora.io/integrations/n8n" }],
+		"primaryDocumentation": [{ "url": "https://developers.uplora.io/integrations/n8n" }]
+	}
+}

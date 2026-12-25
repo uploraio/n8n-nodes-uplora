@@ -1,0 +1,29 @@
+{
+	"node": "n8n-nodes-uplora.uplora",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Communication"],
+	"alias": [
+		"Social Media",
+		"Schedule",
+		"Post",
+		"Publish",
+		"Instagram",
+		"TikTok",
+		"YouTube",
+		"Facebook",
+		"LinkedIn",
+		"X",
+		"Twitter",
+		"Threads",
+		"Bluesky",
+		"Pinterest",
+		"Mastodon",
+		"Reel",
+		"Carousel"
+	],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://developers.uplora.io/integrations/n8n" }],
+		"primaryDocumentation": [{ "url": "https://developers.uplora.io/integrations/n8n" }]
+	}
+}

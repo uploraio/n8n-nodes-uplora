@@ -1,0 +1,71 @@
+{
+	"name": "Draft a Post for Every New Article",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## A draft for every new article\nEvery new article in your feed becomes a draft in Uplora, with its title and link. Read it there, then schedule it.\n\n1. In **New Article**, put your blog's RSS address.\n2. In **Make a Draft**, choose your Uplora key and the accounts.\n3. Publish the workflow.",
+				"height": 220,
+				"width": 460
+			},
+			"id": "63222fe6-d9bc-425a-8377-4af8da17f6d0",
+			"name": "How to use it",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [
+				-20,
+				-260
+			]
+		},
+		{
+			"parameters": {
+				"pollTimes": {
+					"item": [
+						{
+							"mode": "everyHour"
+						}
+					]
+				},
+				"feedUrl": "https://example.com/feed"
+			},
+			"id": "36a0cbee-5b7f-4797-83e6-ce616600e369",
+			"name": "New Article",
+			"type": "n8n-nodes-base.rssFeedReadTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			]
+		},
+		{
+			"parameters": {
+				"accounts": [],
+				"caption": "={{ $json.title }}\n\n{{ $json.link }}",
+				"when": "draft"
+			},
+			"id": "bbf5c879-982e-49dc-88a7-931923b6bbd7",
+			"name": "Make a Draft",
+			"type": "n8n-nodes-uplora.uplora",
+			"typeVersion": 1,
+			"position": [
+				220,
+				0
+			]
+		}
+	],
+	"connections": {
+		"New Article": {
+			"main": [
+				[
+					{
+						"node": "Make a Draft",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

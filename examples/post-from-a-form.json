@@ -1,0 +1,113 @@
+{
+	"name": "Post From a Form",
+	"nodes": [
+		{
+			"parameters": {
+				"content": "## Post from a form\nA page where your team hands in photos or a video with the words. Each entry goes out at the next open time of your posting plan.\n\n1. In **Schedule the Post**, choose your Uplora key and the accounts.\n2. Publish the workflow, then open the form's **Production URL**.",
+				"height": 200,
+				"width": 620
+			},
+			"id": "596774a6-53e6-4bab-8a15-26af98d9bd7b",
+			"name": "How to use it",
+			"type": "n8n-nodes-base.stickyNote",
+			"typeVersion": 1,
+			"position": [
+				-20,
+				-260
+			]
+		},
+		{
+			"parameters": {
+				"formTitle": "New post",
+				"formDescription": "Add photos or a video, and what to say with them.",
+				"formFields": {
+					"values": [
+						{
+							"fieldLabel": "Photos or a video",
+							"fieldType": "file",
+							"acceptFileTypes": ".jpg, .jpeg, .png, .webp, .mp4, .mov",
+							"requiredField": true
+						},
+						{
+							"fieldLabel": "Caption",
+							"fieldType": "textarea",
+							"requiredField": true
+						}
+					]
+				},
+				"responseMode": "lastNode",
+				"options": {}
+			},
+			"id": "818e2e75-9b59-44ae-8e92-031d858c08b1",
+			"name": "New Post",
+			"type": "n8n-nodes-base.formTrigger",
+			"typeVersion": 2.3,
+			"position": [
+				0,
+				0
+			],
+			"webhookId": "bfd8ea34-8178-4e9b-8692-ad205d524c57"
+		},
+		{
+			"parameters": {
+				"accounts": [],
+				"caption": "={{ $json.Caption }}",
+				"filesFrom": "binary",
+				"binaryFields": "",
+				"when": "next"
+			},
+			"id": "1eeeef64-b7ce-4f05-86c7-c7168834ec60",
+			"name": "Schedule the Post",
+			"type": "n8n-nodes-uplora.uplora",
+			"typeVersion": 1,
+			"position": [
+				220,
+				0
+			]
+		},
+		{
+			"parameters": {
+				"operation": "completion",
+				"completionTitle": "Your post is on its way",
+				"completionMessage": "=It goes out {{ $json.at_local }}.",
+				"options": {}
+			},
+			"id": "66ec1eeb-05b0-4fbb-8cc0-1dc1744a020c",
+			"name": "Say When",
+			"type": "n8n-nodes-base.form",
+			"typeVersion": 1,
+			"position": [
+				440,
+				0
+			],
+			"webhookId": "498fc9f6-0c1c-43d2-8340-233c50c0faa8"
+		}
+	],
+	"connections": {
+		"New Post": {
+			"main": [
+				[
+					{
+						"node": "Schedule the Post",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Schedule the Post": {
+			"main": [
+				[
+					{
+						"node": "Say When",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}
