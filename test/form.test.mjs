@@ -124,16 +124,16 @@ test('the menu of accounts names each one, says what is wrong with it, and has t
 });
 
 test("a platform's menu is for the chosen account, and says whose it is when there are more", async () => {
-	const two = [...ACCOUNTS, { ...ACCOUNTS[1], id: 'yt-2', handle: '@second' }];
+	const two = [...ACCOUNTS, { id: 'pin-1', platform: 'pinterest', platform_name: 'Pinterest', handle: '@mayafilms', name: 'Maya', status: 'active', groups: [] }, { id: 'pin-2', platform: 'pinterest', platform_name: 'Pinterest', handle: '@second', name: 'Second', status: 'active', groups: [] }];
 	const on = {
 		'GET /accounts': () => answer({ accounts: two }),
-		'GET /accounts/:id/playlists': ({ id }) => answer({ playlists: [{ id: `PL-${id}`, title: 'Ovens' }] }),
+		'GET /accounts/:id/boards': ({ id }) => answer({ boards: [{ id: `b-${id}`, name: 'Ovens', secret: false }] }),
 	};
-	assert.deepEqual(await menu('getPlaylists', uplora({ on }), { accounts: ['yt-2', 'x-1'] }), [{ name: 'Ovens', value: 'PL-yt-2' }]);
-	const all = await menu('getPlaylists', uplora({ on }), { accounts: '={{ $json.accounts }}' });
+	assert.deepEqual(await menu('getBoards', uplora({ on }), { accounts: ['pin-2', 'x-1'] }), [{ name: 'Ovens', value: 'b-pin-2' }]);
+	const all = await menu('getBoards', uplora({ on }), { accounts: '={{ $json.accounts }}' });
 	assert.deepEqual(all, [
-		{ name: 'Ovens (@mayafilms)', value: 'PL-yt-1' },
-		{ name: 'Ovens (@second)', value: 'PL-yt-2' },
+		{ name: 'Ovens (@mayafilms)', value: 'b-pin-1' },
+		{ name: 'Ovens (@second)', value: 'b-pin-2' },
 	]);
 });
 

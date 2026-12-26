@@ -55,14 +55,6 @@ async function getBoards(this: ILoadOptionsFunctions) {
 	return await offered(this, 'pinterest', 'boards', (b) => ({ name: `${b.name as string}${b.secret ? ' (secret)' : ''}`, value: b.id as string }));
 }
 
-async function getPlaylists(this: ILoadOptionsFunctions) {
-	return await offered(this, 'youtube', 'playlists', (p) => ({ name: p.title as string, value: p.id as string }));
-}
-
-async function getVideos(this: ILoadOptionsFunctions) {
-	return await offered(this, 'youtube', 'videos', (v) => ({ name: v.title as string, value: v.id as string }));
-}
-
 async function getCategories(this: ILoadOptionsFunctions) {
 	return await offered(this, 'wordpress', 'categories', (c) => ({ name: c.name as string, value: c.id as number }));
 }
@@ -83,4 +75,4 @@ async function getFiles(this: ILoadOptionsFunctions): Promise<INodePropertyOptio
 	return files.map((f) => ({ name: f.name as string, value: f.id as string, description: `${KIND[f.kind as string]}, added ${String(f.created_at).slice(0, 10)}` }));
 }
 
-export const loadOptions = { getAccounts, getAudiences, getBoards, getCategories, getFiles, getPlaylists, getVideos };
+export const loadOptions = { getAccounts, getAudiences, getBoards, getCategories, getFiles };

@@ -459,7 +459,7 @@ export const fields: INodeProperties[] = [
 				name: 'title',
 				type: 'string',
 				default: '',
-				description: 'A new title, on YouTube and WordPress',
+				description: 'A new title, on WordPress',
 			},
 		],
 	},

@@ -48,8 +48,14 @@ You choose what a key may do when you make it. Each kind includes the one before
 
 **Create** makes a post in one step. It takes the words, the files (from the step before, from web addresses or from your
 library), the accounts, and when: at a set time, at the next open time of your posting plan, right away, as a draft, or sent
-for review. Under **Platform Settings** a platform can have other words, and what only that platform has: a YouTube title and
-playlist, a Pinterest board, who can see a TikTok, a Google Business offer.
+for review. Under **Platform Settings** a platform can have other words, and what only that platform has: a YouTube title,
+a Pinterest board, who can see a TikTok, a Google Business offer.
+
+## YouTube takes drafts only
+
+YouTube wants a person to approve every video. So the node writes and checks drafts for YouTube, and a person schedules them in Uplora.
+When you give such a post a time, the step stops with a link that opens the draft at that time. To let the other accounts go out by
+themselves, give YouTube a post of its own. A channel's name, its playlists and its numbers are only in Uplora.
 
 ## Example workflows
 

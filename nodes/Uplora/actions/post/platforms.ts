@@ -421,24 +421,6 @@ export const PLATFORMS: INodePropertyCollection[] = [
 				},
 				turnOn('Paid Promotion', 'paid', 'Whether it has paid product placement or a sponsorship'),
 				{
-					displayName: 'Playlist Names or IDs',
-					name: 'playlists',
-					type: 'multiOptions',
-					typeOptions: { loadOptionsMethod: 'getPlaylists', loadOptionsDependsOn: ['accounts'] },
-					default: [],
-					description:
-						'The video goes in once it is live. Choose from the list, or specify IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-				},
-				{
-					displayName: 'Related Video Name or ID',
-					name: 'related',
-					type: 'options',
-					typeOptions: { loadOptionsMethod: 'getVideos', loadOptionsDependsOn: ['accounts'] },
-					default: '',
-					description:
-						'The video a Short leads to. You set it in YouTube Studio, and Uplora reminds you. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-				},
-				{
 					displayName: 'Tags',
 					name: 'tags',
 					type: 'string',
