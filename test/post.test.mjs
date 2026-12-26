@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import test from 'node:test';
-import { answer, CREATE, execute, refusal, skipWaits, uplora } from './standins.mjs';
+import { answer, CREATE, execute, linkTo, refusal, skipWaits, uplora } from './standins.mjs';
 
 const { NodeApiError } = createRequire(import.meta.url)('n8n-workflow');
 
@@ -29,7 +29,7 @@ test('a draft is the words, the files and the accounts, and nothing goes out', a
 	assert.deepEqual(api.files.map((f) => f.alt_text), ['A loaf', 'An oven']);
 	assert.equal(out.length, 1);
 	assert.equal(out[0].json.status, 'draft');
-	assert.equal(out[0].json.open_in_uplora, 'https://uplora.io/app/posts/post-1');
+	assert.equal(out[0].json.open_in_uplora, linkTo('post-1'));
 	assert.deepEqual(out[0].pairedItem, { item: 0 });
 });
 
@@ -109,7 +109,7 @@ test('a second try of the step goes on where the first one stopped, and makes no
 	const context = {};
 	await assert.rejects(execute(api, fields, { context }), (e) => {
 		assert.equal(e.message, "That time isn't open.");
-		assert.equal(e.description, 'The post is saved as a draft: https://uplora.io/app/posts/post-1');
+		assert.equal(e.description, `The post is saved as a draft: ${linkTo('post-1')}`);
 		return true;
 	});
 	const { out } = await execute(api, fields, { context });
@@ -182,7 +182,7 @@ test('when every answer gets lost, it does not say the post is still a draft, bu
 	};
 	await assert.rejects(execute(api, { ...CREATE, accounts: ['x-1'], caption: 'Hello', when: 'next' }), (e) => {
 		assert.equal(e.message, 'Uplora could not be reached');
-		assert.equal(e.description, 'This may have worked all the same, so look in Uplora before you run it again. (read ECONNRESET) The post: https://uplora.io/app/posts/post-1');
+		assert.equal(e.description, `This may have worked all the same, so look in Uplora before you run it again. (read ECONNRESET) The post: ${linkTo('post-1')}`);
 		return true;
 	});
 	assert.equal([...api.posts.values()][0].status, 'scheduled');
@@ -293,7 +293,7 @@ test('following says who it did not work on, and stops when it worked on nobody'
 	assert.deepEqual(hints.map((h) => h.message), ['"Hello" is not out everywhere. X @maya: X said no.']);
 	await assert.rejects(execute(failing(['x-1', 'yt-1']), fields), (e) => {
 		assert.equal(e.message, 'The post did not go out');
-		assert.equal(e.description, 'X @maya: X said no. YouTube @mayafilms: X said no. It is in Uplora: https://uplora.io/app/posts/post-1');
+		assert.equal(e.description, `X @maya: X said no. YouTube @mayafilms: X said no. It is in Uplora: ${linkTo('post-1')}`);
 		return true;
 	});
 });

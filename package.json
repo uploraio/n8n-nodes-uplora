@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-uplora",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Uplora for n8n: write, check, schedule and follow social media posts on 16 platforms, and start workflows when a post goes live.",
 	"license": "MIT",
 	"homepage": "https://developers.uplora.io/integrations/n8n",

@@ -35,13 +35,17 @@ export const ACCOUNTS = [
 const refusal = (statusCode, code, message, headers = {}) => ({ statusCode, headers, body: { error: { code, message } } });
 const answer = (body, statusCode = 200) => ({ statusCode, headers: {}, body });
 
+const WORKSPACE = 'cbba800d-1f2e-4b6a-9d3c-5e7f8a9b0c1d';
+/** Where Uplora says a post opens. */
+export const linkTo = (post) => `https://uplora.io/app/go?ws=${WORKSPACE}&to=/app/posts/${post}`;
+
 /** Uplora, as far as these tests need it. `on` puts something else in the place of a call. */
 export function uplora({ notReady = {}, on = {} } = {}) {
 	const posts = new Map();
 	const files = [];
 	const keys = new Map();
 	const calls = [];
-	const full = (p) => ({ ...p, author: 'Maya', open_in_uplora: `https://uplora.io/app/posts/${p.id}` });
+	const full = (p) => ({ ...p, author: 'Maya', open_in_uplora: linkTo(p.id) });
 	const makePost = (body) => {
 		const id = `post-${posts.size + 1}`;
 		const targets = (body.accounts ?? []).map((a) => ({ account_id: a, platform: ACCOUNTS.find((x) => x.id === a).platform }));
@@ -52,6 +56,7 @@ export function uplora({ notReady = {}, on = {} } = {}) {
 		ids.filter((a) => notReady[a]).map((a) => ({ account_id: a, platform: ACCOUNTS.find((x) => x.id === a).platform, reason: notReady[a], field: null, how: null }));
 
 	const routes = {
+		'GET /me': () => answer({ workspace: { id: WORKSPACE } }),
 		'GET /accounts': () => answer({ accounts: ACCOUNTS, groups: [] }),
 		'POST /check': ({ body }) => {
 			const ids = body.accounts ?? posts.get(body.post_id).targets.map((x) => x.account_id);

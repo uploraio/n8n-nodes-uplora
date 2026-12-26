@@ -42,7 +42,7 @@
 					"mode": "list",
 					"value": ""
 				},
-				"text": "={{ $json.type === 'post.failed'\n\t? `A post didn't go out on ${$json.data.account.handle} (${$json.data.account.platform}). ${$json.data.error ?? ''}\\nhttps://uplora.io/app/posts/${$json.data.post_id}`\n\t: `${$json.data.account.handle} (${$json.data.account.platform}) has to be connected again: https://uplora.io/app/accounts` }}",
+				"text": "={{ $json.type === 'post.failed'\n\t? `A post didn't go out on ${$json.data.account.handle} (${$json.data.account.platform}). ${$json.data.error ?? ''}\\nhttps://uplora.io/app/go?ws=${$json.workspace_id}&to=/app/posts/${$json.data.post_id}`\n\t: `${$json.data.account.handle} (${$json.data.account.platform}) has to be connected again: https://uplora.io/app/go?ws=${$json.workspace_id}&to=/app/accounts` }}",
 				"otherOptions": {
 					"includeLinkToWorkflow": false
 				}

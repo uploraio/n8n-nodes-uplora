@@ -10,8 +10,6 @@ type Off = { account_id: string | null; platform: string; reason?: string | null
 type Delivery = IDataObject & { account_id: string | null; platform: string; status: string; error: string | null };
 type Check = Off & { ready: boolean; issues: { level: string; field: string | null }[] };
 
-const linkTo = (id: unknown) => `https://uplora.io/app/posts/${String(id)}`;
-
 /** A post in short: where it stands, and how it went on each account. */
 export function simplePost(post: IDataObject): IDataObject {
 	const delivery = post.delivery as Delivery[];
@@ -56,7 +54,7 @@ export async function withDraft<T>(turn: Turn, id: string, doing: Promise<T>): P
 	try {
 		return await doing;
 	} catch (error) {
-		const where = `${error.httpCode ? 'The post is saved as a draft' : 'The post'}: ${linkTo(id)}`;
+		const where = `${error.httpCode ? 'The post is saved as a draft' : 'The post'}: ${turn.kept.link}`;
 		if (turn.kept.post === id) error.description = [error.description, where].filter(Boolean).join(' ');
 		throw new NodeApiError(turn.ctx.getNode(), error as JsonObject);
 	}
@@ -93,7 +91,7 @@ async function follow(turn: Turn, post: IDataObject, minutes: number): Promise<I
 	const failed = delivery.filter((d) => d.status === 'failed').map((d) => ({ ...d, reason: d.error }));
 	if (failed.length) {
 		const why = await reasons(turn, failed);
-		if (failed.length === delivery.length) turn.stop('The post did not go out', `${why} It is in Uplora: ${linkTo(now.id)}`);
+		if (failed.length === delivery.length) turn.stop('The post did not go out', `${why} It is in Uplora: ${String(now.open_in_uplora)}`);
 		turn.note(`${called(now)} is not out everywhere. ${why}`, 'failed', '{count} posts are not out everywhere');
 	}
 	if (onItsWay(now)) turn.note(`${called(now)} was still on its way after ${minutes} minutes`, 'waiting', '{count} posts were still on their way');

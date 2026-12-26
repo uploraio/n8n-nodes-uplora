@@ -9,8 +9,9 @@ import { list } from './values';
 type Kept = {
 	/** The files it put in the library, by where each came from. */
 	files?: Record<string, string>;
-	/** The draft it made. */
+	/** The draft it made, and where that opens in Uplora. */
 	post?: string;
+	link?: string;
 	/** The execution it began in. One that's run again from the list of executions gets another id. */
 	execution?: string;
 	/** Its answer, once everything was done. */

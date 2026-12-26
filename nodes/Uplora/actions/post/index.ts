@@ -63,6 +63,7 @@ async function create(turn: Turn): Promise<IDataObject> {
 	const post = await (made ? turn.call('PATCH', `/posts/${turn.kept.post}`, { body }) : turn.call('POST', '/posts', { body, once: 'create' }));
 	const id = String(post.id);
 	turn.kept.post = id;
+	turn.kept.link = post.open_in_uplora as string;
 	if (when === 'draft') return given(turn, post);
 	if (when === 'review') return given(turn, await withDraft(turn, id, toReview(turn, id, suggested)));
 	const sent = await send(turn, id, at, minutes);

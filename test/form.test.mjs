@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
-import { ACCOUNTS, answer, dist, execute, run, uplora, skipWaits } from './standins.mjs';
+import { ACCOUNTS, answer, dist, execute, linkTo, run, uplora, skipWaits } from './standins.mjs';
 
 const { Uplora } = dist('Uplora/Uplora.node.js');
 const { UploraTrigger } = dist('UploraTrigger/UploraTrigger.node.js');
@@ -88,11 +88,16 @@ test("a post's address is read to its id, and another address is not taken", () 
 	const { modes } = properties.find((p) => p.name === 'postId');
 	const url = modes.find((m) => m.name === 'url');
 	const id = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
-	const [, found] = new RegExp(url.extractValue.regex).exec(`https://uplora.io/app/posts/${id}?tab=insights`);
-	assert.equal(found, id);
-	const valid = new RegExp(url.validation[0].properties.regex);
-	assert.ok(valid.test(`https://uplora.io/app/posts/${id}`));
-	for (const no of [`https://uploraxio/app/posts/${id}`, 'https://uplora.io/app/posts/', id]) assert.ok(!valid.test(no), no);
+	const inBrowser = `https://uplora.io/app/posts/${id}`;
+	// n8n takes a pattern with one group and no other. It holds the whole field against the one that says whether it's right.
+	const valid = new RegExp(`^${url.validation[0].properties.regex}$`);
+	for (const address of [inBrowser, linkTo(id)]) {
+		assert.deepEqual([...new RegExp(url.extractValue.regex).exec(address)].slice(1), [id], address);
+		assert.ok(valid.test(address), address);
+	}
+	assert.equal(new RegExp(url.extractValue.regex).exec(`${inBrowser}?tab=insights`)[1], id);
+	const others = [inBrowser.replace('.', 'x'), 'https://uplora.io/app/posts/', id, linkTo(id).replace('posts', 'ideas'), linkTo(id).replace(/ws=[^&]+&/, ''), linkTo(id).replace('uplora.io', 'example.com')];
+	for (const no of others) assert.ok(!valid.test(no), no);
 	assert.ok(new RegExp(modes.find((m) => m.name === 'id').validation[0].properties.regex).test(id));
 });
 
@@ -138,7 +143,7 @@ test('the list of posts has only the ones the operation is for', async () => {
 	const list = await node.methods.listSearch.searchPosts.call(run(api, { operation: 'reschedule' }).ctx, 'bread', 'c1');
 	assert.deepEqual(api.calls[0].qs, { limit: 50, search: 'bread', status: 'scheduled', cursor: 'c1' });
 	assert.deepEqual(list, {
-		results: [{ name: 'Fresh bread every day, from the oven around the corner,… (Scheduled, 2026-12-26)', value: 'p1', url: 'https://uplora.io/app/posts/p1' }],
+		results: [{ name: 'Fresh bread every day, from the oven around the corner,… (Scheduled, 2026-12-26)', value: 'p1', url: linkTo('p1') }],
 		paginationToken: 'c2',
 	});
 });

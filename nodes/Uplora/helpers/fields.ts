@@ -15,7 +15,7 @@ export const accountsField = (over: Partial<INodeProperties>): INodeProperties =
 	...over,
 });
 
-/** Finds a post, a file or a repost: in a list, by its ID, or by its address in Uplora. */
+/** Finds a post, a file or a repost: in a list, by its ID, or by its address in Uplora, where `address` is how one starts. */
 const locator = (displayName: string, name: string, search: string, searchable: boolean, over: Over, address?: string): INodeProperties => ({
 	displayName,
 	name,
@@ -47,12 +47,12 @@ const locator = (displayName: string, name: string, search: string, searchable: 
 						displayName: 'By URL',
 						name: 'url',
 						type: 'string' as const,
-						placeholder: `e.g. ${address}7c9e6679-7425-40de-944b-e07fc1f90ae7`,
-						extractValue: { type: 'regex' as const, regex: `^${address.replace(/\./g, '\\.')}([0-9a-fA-F-]{36})` },
+						placeholder: 'e.g. https://uplora.io/app/posts/7c9e6679-7425-40de-944b-e07fc1f90ae7',
+						extractValue: { type: 'regex' as const, regex: `${address}([0-9a-fA-F-]{36})` },
 						validation: [
 							{
 								type: 'regex' as const,
-								properties: { regex: `^${address.replace(/\./g, '\\.')}[0-9a-fA-F-]{36}`, errorMessage: "This is not the address of a post in Uplora" },
+								properties: { regex: `${address}[0-9a-fA-F-]{36}`, errorMessage: "This is not the address of a post in Uplora" },
 							},
 						],
 					},
@@ -62,7 +62,10 @@ const locator = (displayName: string, name: string, search: string, searchable: 
 	...over,
 });
 
-export const postField = (over: Over) => locator('Post', 'postId', 'searchPosts', true, over, 'https://uplora.io/app/posts/');
+/** As the browser shows it, or as Uplora gives it on (open_in_uplora), with the workspace first. n8n wants one group, and that's the ID's. */
+const POST_ADDRESS = '^https://uplora\\.io/app/(?:go\\?ws=[0-9a-fA-F-]{36}&to=/app/)?posts/';
+
+export const postField = (over: Over) => locator('Post', 'postId', 'searchPosts', true, over, POST_ADDRESS);
 export const fileField = (over: Over) => locator('File', 'fileId', 'searchFiles', false, over);
 export const repostField = (over: Over) => locator('Repost', 'repostId', 'searchReposts', false, over);
 

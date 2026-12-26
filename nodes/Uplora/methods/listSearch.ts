@@ -30,11 +30,17 @@ const STATUS: Record<string, string> = {
 async function searchPosts(this: ILoadOptionsFunctions, filter?: string, cursor?: string): Promise<INodeListSearchResult> {
 	const status = FITS[String(this.getCurrentNodeParameter('operation'))];
 	const qs = { limit: 50, ...(filter ? { search: filter } : {}), ...(status ? { status } : {}), ...(cursor ? { cursor } : {}) };
-	const { posts, next_cursor } = await uplora<{ posts: IDataObject[]; next_cursor: string | null }>(this, 'GET', '/posts', { qs });
+	const [{ posts, next_cursor }, { workspace }] = await Promise.all([
+		uplora<{ posts: IDataObject[]; next_cursor: string | null }>(this, 'GET', '/posts', { qs }),
+		// Whose posts these are: without it, a post opens in the workspace the browser had open last.
+		uplora<{ workspace: { id: string } }>(this, 'GET', '/me'),
+	]);
 	return {
 		results: posts.map((p) => {
+			const id = p.id as string;
 			const on = String(p.scheduled_at ?? p.updated_at).slice(0, 10);
-			return { name: `${short(p.caption, 60) || 'No caption'} (${STATUS[p.status as string] ?? p.status}, ${on})`, value: p.id as string, url: `https://uplora.io/app/posts/${p.id as string}` };
+			const name = `${short(p.caption, 60) || 'No caption'} (${STATUS[p.status as string] ?? p.status}, ${on})`;
+			return { name, value: id, url: `https://uplora.io/app/go?ws=${workspace.id}&to=/app/posts/${id}` };
 		}),
 		paginationToken: next_cursor ?? undefined,
 	};
